@@ -1,62 +1,62 @@
 export const events = [
   {
     id: "event-1",
-    title: "Kariyer Günleri 2026",
+    title: "Girişimcilik ve Startup Semineri",
     category: "Seminer",
-    capacity: 100,
-    date: "2026-10-12",
-    time: "14:00",
-    location: "A Blok Konferans Salonu",
-    description: "Mezunlarla kariyer söyleşileri ve şirket standları."
+    capacity: 80,
+    date: "2026-12-08",
+    time: "13:30",
+    location: "C Blok Konferans Salonu",
+    description: "Öğrenciyken şirket kuran mezunlar fikirden ilk yatırıma uzanan süreci anlatıyor."
   },
   {
     id: "event-2",
-    title: "Robotik Atölyesi",
+    title: "Fotoğrafçılık Atölyesi",
     category: "Atölye",
-    capacity: 20,
-    date: "2026-10-20",
-    time: "10:00",
-    location: "Bilgisayar Laboratuvarı 2",
-    description: "Arduino ile çizgi izleyen robot yapımı, başlangıç seviyesi."
+    capacity: 15,
+    date: "2026-12-11",
+    time: "11:00",
+    location: "Güzel Sanatlar Stüdyosu",
+    description: "Işık, kadraj ve pozlama temelleri; telefon kamerasıyla kampüste uygulamalı çekim."
   },
   {
     id: "event-3",
-    title: "Siber Güvenlik Söyleşisi",
+    title: "Oyun Geliştirme Söyleşisi",
     category: "Söyleşi",
-    capacity: 50,
-    date: "2026-10-27",
-    time: "13:00",
-    location: "B Blok Amfi 1",
-    description: "Sektörden bir uzmanla güvenlik kariyeri üzerine sohbet."
+    capacity: 60,
+    date: "2026-12-15",
+    time: "15:00",
+    location: "Kütüphane Etkinlik Alanı",
+    description: "Bağımsız bir oyun stüdyosunun kurucusuyla ilk oyunu yayınlama deneyimi üzerine sohbet."
   },
   {
     id: "event-4",
-    title: "Web Tasarım Atölyesi",
+    title: "Mobil Uygulama Atölyesi",
     category: "Atölye",
-    capacity: 30,
-    date: "2026-11-05",
-    time: "15:00",
-    location: "Tasarım Laboratuvarı",
-    description: "Modern web tasarım trendleri ve uygulamalı HTML/CSS."
+    capacity: 25,
+    date: "2026-12-18",
+    time: "10:30",
+    location: "Mühendislik Lab 3",
+    description: "React Native ile adım adım basit bir yapılacaklar listesi uygulaması geliştiriyoruz."
   },
   {
     id: "event-5",
-    title: "Kodlama Yarışması",
+    title: "Kampüs Hackathonu",
     category: "Yarışma",
-    capacity: 40,
-    date: "2026-11-15",
-    time: "09:00",
-    location: "Ana Bilgisayar Salonu",
-    description: "Algoritma sorularını en hızlı çözen kazanır. Sürpriz ödüller!"
+    capacity: 50,
+    date: "2026-12-22",
+    time: "09:30",
+    location: "Teknokent Toplantı Salonu",
+    description: "Takımlar 24 saatte kampüs hayatını kolaylaştıran bir prototip çıkarıyor; jüri ödülü var."
   },
   {
     id: "event-6",
-    title: "Yapay Zeka Semineri",
+    title: "Veri Bilimine Giriş Semineri",
     category: "Seminer",
-    capacity: 120,
-    date: "2026-11-22",
-    time: "14:30",
-    location: "Rektörlük Konferans Salonu",
-    description: "Yapay zekanın geleceği ve sektördeki yeni gelişmeler."
+    capacity: 90,
+    date: "2026-12-29",
+    time: "14:00",
+    location: "Merkez Amfi",
+    description: "Veri toplama, temizleme ve görselleştirme adımları gerçek kampüs verileriyle anlatılıyor."
   }
 ];
