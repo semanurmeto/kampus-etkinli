@@ -24,6 +24,10 @@ app.use((req, res) => {
 
 // Hata yakalayıcı: 4 parametre olduğu için Express bunu hata middleware'i sayar
 app.use((err, req, res, next) => {
+  // Bozuk JSON gövdesi istemcinin hatası: 500 değil 400
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: { message: "Invalid JSON body" } });
+  }
   console.error(err.message);
   res.status(500).json({ error: { message: "Server error" } });
 });

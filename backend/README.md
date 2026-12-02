@@ -93,9 +93,9 @@ Giriş isteği ve yanıtı:
 - `:id` MongoDB'nin verdiği `_id` değeridir. Geçersiz ya da olmayan id her yerde 404 döner.
 - **Tarih her yerde `GG-AA-YYYY`** biçimindedir (ör. `"15-10-2026"`). Veritabanında gerçek `Date` olarak tutulur. `"2026-12-20"` ya da `"31-02-2026"` gibi değerler 400 döner.
 - Doğrulama kuralları schema'dadır: `title` (3-100 karakter), `category` (Seminer, Atölye, Söyleşi, Yarışma) ve `date` zorunludur.
-- PATCH: boş body 400; `_id`, `owner`, `createdAt`, `updatedAt`, `__v` değiştirilemez (400).
+- PATCH: boş body 400; `_id`, `owner`, `createdAt`, `updatedAt`, `__v` değiştirilemez (400). `$set` gibi MongoDB işleçleri ve `a.b` biçimli alanlar da 400 alır, böylece sahiplik atlatılamaz. POST'ta bu alanlar body'den yok sayılır.
 - `search` büyük/küçük harf duyarsızdır; özel karakterler güvenle aranır. `/events/upcoming`, `/:id`'den önce tanımlıdır.
-- Beklenmeyen hatalarda yanıt 500 olur, sunucu çalışmaya devam eder.
+- Bozuk JSON gövdesi 400 (`Invalid JSON body`) alır. Sorgu parametreleri sadece metin olarak kabul edilir. Beklenmeyen hatalarda yanıt 500 olur, sunucu çalışmaya devam eder.
 
 ### Hata biçimi
 
@@ -107,7 +107,7 @@ Bütün hatalar aynı biçimde döner:
 
 ## İstekler
 
-- `requests/kampus-api.json`: Sprint 10 Postman koleksiyonu (26 istek, 53 test). A ve B kullanıcıları kaydolur ve giriş yapar; token'lar `tokenA` / `tokenB` koleksiyon değişkenlerine kaydedilir, istekler bunları **Bearer Token** olarak kullanır. Her çalıştırmada yeni e-postalar üretildiği için koleksiyon tekrar tekrar çalıştırılabilir.
+- `requests/kampus-api.json`: Sprint 10 Postman koleksiyonu (27 istek, 55 test). A ve B kullanıcıları kaydolur ve giriş yapar; token'lar `tokenA` / `tokenB` koleksiyon değişkenlerine kaydedilir, istekler bunları **Bearer Token** olarak kullanır. Her çalıştırmada yeni e-postalar üretildiği için koleksiyon tekrar tekrar çalıştırılabilir.
 - `requests/run-results.json`: Sprint 9 test collection'ının çalıştırma sonucu.
 
 Terminalden test etmek için (backend açıkken):

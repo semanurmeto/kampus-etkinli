@@ -25,10 +25,11 @@ export async function getEvents(req, res, next) {
   try {
     const { category, search } = req.query;
     const filter = {};
-    if (category) filter.category = category;
-    if (search) {
+    // Sadece metin kabul edilir: ?category[$ne]=x gibi sorgular filtreye MongoDB işleci sokamaz
+    if (typeof category === "string" && category) filter.category = category;
+    if (typeof search === "string" && search) {
       // ( * ? gibi işaretler aramayı bozmasın
-      const guvenli = String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const guvenli = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       filter.title = { $regex: guvenli, $options: "i" }; // büyük/küçük harf fark etmez
     }
     const events = await Event.find(filter).sort({ date: 1 });
@@ -64,8 +65,11 @@ export async function getEventById(req, res, next) {
 // POST /events (token gerekir)
 export async function createEvent(req, res, next) {
   try {
+    // _id, createdAt gibi alanları istemci belirleyemez; body'den atılır
+    const veri = { ...(req.body ?? {}) };
+    KORUNAN_ALANLAR.forEach((k) => delete veri[k]);
     // Önce body, sonra owner: body'ye yazılan sahte owner token'daki kullanıcıyla ezilir
-    const event = await Event.create({ ...(req.body ?? {}), owner: req.user.id });
+    const event = await Event.create({ ...veri, owner: req.user.id });
     res.status(201).json(event);
   } catch (err) {
     // Doğrulamayı schema yapar, burada 400'e çevrilir
@@ -86,8 +90,14 @@ export async function updateEvent(req, res, next) {
     if (!sahibiMi(mevcut, req)) return forbidden(res);
 
     const body = req.body ?? {};
-    if (Object.keys(body).length === 0) {
+    if (typeof body !== "object" || Array.isArray(body) || Object.keys(body).length === 0) {
       return res.status(400).json({ error: { message: "Body is empty" } });
+    }
+
+    // {"$set": {"owner": ...}} gibi MongoDB işleçleri ya da "a.b" yolları ile korunan alanlar atlatılamasın
+    const islecli = Object.keys(body).filter((k) => k.startsWith("$") || k.includes("."));
+    if (islecli.length > 0) {
+      return res.status(400).json({ error: { message: `${islecli.join(", ")} is not allowed` } });
     }
 
     const korunan = Object.keys(body).filter((k) => KORUNAN_ALANLAR.includes(k));
