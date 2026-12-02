@@ -3,7 +3,7 @@ import { Event } from "../models/event-model.js";
 import { todayStart } from "../utils/date.js";
 
 // PATCH ile değiştirilemeyen alanlar
-const KORUNAN_ALANLAR = ["_id", "createdAt", "updatedAt", "__v"];
+const KORUNAN_ALANLAR = ["_id", "owner", "createdAt", "updatedAt", "__v"];
 
 // Bütün 404'ler aynı yerden
 function notFound(res) {
@@ -51,10 +51,11 @@ export async function getEventById(req, res, next) {
   }
 }
 
-// POST /events
+// POST /events (token gerekir)
 export async function createEvent(req, res, next) {
   try {
-    const event = await Event.create(req.body ?? {});
+    // Önce body, sonra owner: body'ye yazılan sahte owner token'daki kullanıcıyla ezilir
+    const event = await Event.create({ ...(req.body ?? {}), owner: req.user.id });
     res.status(201).json(event);
   } catch (err) {
     // Doğrulamayı schema yapar, burada 400'e çevrilir
