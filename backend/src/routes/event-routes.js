@@ -1,9 +1,17 @@
 import { Router } from "express";
-import { getEvents, getEventById, createEvent, updateEvent, deleteEvent } from "../controllers/event-controller.js";
+import {
+  createEvent,
+  deleteEvent,
+  getEventById,
+  getEvents,
+  getUpcomingEvents,
+  updateEvent,
+} from "../controllers/event-controller.js";
 
 const router = Router();
 
 router.get("/", getEvents);
+router.get("/upcoming", getUpcomingEvents); // sabit adres /:id'den önce, yoksa "upcoming" id sanılır
 router.get("/:id", getEventById);
 router.post("/", createEvent);
 router.patch("/:id", updateEvent);
