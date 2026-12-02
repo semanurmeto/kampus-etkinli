@@ -10,6 +10,16 @@ function notFound(res) {
   return res.status(404).json({ error: { message: "Event not found" } });
 }
 
+// Giriş yapmış ama bu etkinliğin sahibi değil
+function forbidden(res) {
+  return res.status(403).json({ error: { message: "You are not the owner of this event" } });
+}
+
+// owner bir ObjectId, req.user.id bir metin: === ile doğrudan karşılaştırılmaz, önce metne çevrilir
+function sahibiMi(event, req) {
+  return event.owner?.toString() === req.user.id;
+}
+
 // GET /events (?search=atölye&category=Atölye isteğe bağlı)
 export async function getEvents(req, res, next) {
   try {
@@ -66,10 +76,14 @@ export async function createEvent(req, res, next) {
   }
 }
 
-// PATCH /events/:id — sadece gönderilen alanlar değişir
+// PATCH /events/:id — sadece sahibi, sadece gönderilen alanlar değişir
 export async function updateEvent(req, res, next) {
   try {
+    // Önce bul (yoksa 404), sonra sahibine bak (değilse 403), en son değiştir
     if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+    const mevcut = await Event.findById(req.params.id);
+    if (!mevcut) return notFound(res);
+    if (!sahibiMi(mevcut, req)) return forbidden(res);
 
     const body = req.body ?? {};
     if (Object.keys(body).length === 0) {
@@ -96,12 +110,14 @@ export async function updateEvent(req, res, next) {
   }
 }
 
-// DELETE /events/:id — silindi: 204, gövde yok
+// DELETE /events/:id — sadece sahibi; silindi: 204, gövde yok
 export async function deleteEvent(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
-    const event = await Event.findByIdAndDelete(req.params.id);
+    const event = await Event.findById(req.params.id);
     if (!event) return notFound(res); // ikinci silme de buraya düşer
+    if (!sahibiMi(event, req)) return forbidden(res);
+    await event.deleteOne();
     res.status(204).end();
   } catch (err) {
     next(err);
